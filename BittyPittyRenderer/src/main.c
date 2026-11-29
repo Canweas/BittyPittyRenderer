@@ -13,9 +13,6 @@ int main(void) {
 
     setCoordinateSystem(w, -1.0, 1.0, 1.0, -1.0);
 
-    int halfX = roundf((float) SCREEN_WIDTH / 2);
-    int halfY = roundf((float) SCREEN_HEIGHT / 2);
-
     clearTerminal();
 
     while(1) {

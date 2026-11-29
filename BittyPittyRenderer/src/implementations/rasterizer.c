@@ -7,8 +7,8 @@ static float offsetX;
 static float offsetY;
 
 void setCoordinateSystem(Window* w, float left, float right, float up, float down) {
-    scaleX = (w->width) / (right - left);
-    scaleY = (w->height) / (up - down);
+    scaleX = (w->width - 1.0f) / (right - left);
+    scaleY = (w->height - 1.0f) / (up - down);
 
     offsetX = (-left) * scaleX;
     offsetY = (up) * scaleY;
@@ -18,7 +18,7 @@ void setPixel(Window* w, float x, float y, char symbol) {
     uint16_t newX = roundf(x * scaleX + offsetX);
     uint16_t newY = roundf(-y * scaleY + offsetY);
 
-    if (newX > w->width || newY > w->height || newX < 0 || newY < 0) {
+    if (newX >= w->width || newY >= w->height || newX < 0 || newY < 0) {
         return;
     }
 
@@ -26,10 +26,10 @@ void setPixel(Window* w, float x, float y, char symbol) {
 }
 
 void setPixelV(Window* w, Vector2d v, char symbol) {
-    uint16_t newX = roundf(v.x * scaleX + offsetX);
-    uint16_t newY = roundf(-v.y * scaleY + offsetY);
+    int newX = roundf(v.x * scaleX + offsetX);
+    int newY = roundf(-v.y * scaleY + offsetY);
 
-    if (newX > w->width || newY > w->height || newX < 0 || newY < 0) {
+    if (newX >= w->width || newY >= w->height || newX < 0 || newY < 0) {
         return;
     }
 
