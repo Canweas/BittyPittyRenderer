@@ -43,7 +43,7 @@ void drawWindow(Window* w) {
     uint16_t maxSize = (w->width * 2 + 1) * w->height;
     char* string = malloc(sizeof(char) * maxSize);
 
-    string[maxSize] = '\0';
+    string[maxSize - 1] = '\0';
 
     int i = 0;
 
