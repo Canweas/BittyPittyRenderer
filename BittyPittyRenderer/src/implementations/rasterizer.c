@@ -15,8 +15,8 @@ void setCoordinateSystem(Window* w, float left, float right, float up, float dow
 }
 
 void setPoint2d(Window* w, float x, float y, char symbol) {
-    uint16_t newX = roundf(x * scaleX + offsetX);
-    uint16_t newY = roundf(-y * scaleY + offsetY);
+    int newX = roundf(x * scaleX + offsetX);
+    int newY = roundf(-y * scaleY + offsetY);
 
     if (newX >= w->width || newY >= w->height || newX < 0 || newY < 0) {
         return;
