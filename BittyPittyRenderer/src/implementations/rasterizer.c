@@ -37,7 +37,7 @@ void setPointV2d(Window* w, Vector2d v, char symbol) {
 }
 
 void setPixel(Window* w, uint16_t x, uint16_t y, char symbol) {
-    if (x >= w->width || y >= w->height || x < 0 || y < 0) {
+    if (x >= w->width || y >= w->height) {
         return;
     }
 
