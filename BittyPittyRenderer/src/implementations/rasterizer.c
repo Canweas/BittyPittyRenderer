@@ -80,38 +80,7 @@ void setLine2d(Window* w, Vector2d v1, Vector2d v2, char symbol) {
 }
 
 void setLineL2d(Window* w, Line2d l) {
-    int x0 = roundf(l.vertices[0].x * scaleX + offsetX);
-    int y0 = roundf(-l.vertices[0].y * scaleY + offsetY);
-
-    int x1 = roundf(l.vertices[1].x * scaleX + offsetX);
-    int y1 = roundf(-l.vertices[1].y * scaleY + offsetY);
-
-    int dx = abs(x1 - x0);
-    int dy = abs(y1 - y0);
-
-    int sx = x0 < x1 ? 1 : -1;
-    int sy = y0 < y1 ? 1 : -1;
-
-    int error = dx - dy;
-
-    while (1) {
-        setPixel(w, x0, y0, l.symbol);
-
-        if (x0 == x1 && y0 == y1)
-            break;
-
-        int e2 = 2 * error;
-
-        if (e2 > -dy) {
-            error -= dy;
-            x0 += sx;
-        }
-
-        if (e2 < dx) {
-            error += dx;
-            y0 += sy;
-        }
-    }
+    setLine2d(w, l.vertices[0], l.vertices[1], l.symbol);
 }
 
 void setTriangle2d(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol) {
@@ -121,7 +90,5 @@ void setTriangle2d(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol
 }
 
 void setTriangleT2d(Window* w, Triangle2d t) {
-    setLine2d(w, t.vertices[0], t.vertices[1], t.symbol);
-    setLine2d(w, t.vertices[1], t.vertices[2], t.symbol);
-    setLine2d(w, t.vertices[2], t.vertices[0], t.symbol);
+    setTriangle2d(w, t.vertices[0], t.vertices[1], t.vertices[2], t.symbol);
 }
