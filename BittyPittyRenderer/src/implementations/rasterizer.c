@@ -1,19 +1,39 @@
 #include "../../include/central.h"
 
-void setPixel(Window* w, uint16_t x, uint16_t y, char symbol) {
-    w->framebuffer[y * w->width + x] = symbol;
+static float scaleX;
+static float scaleY;
+
+static float offsetX;
+static float offsetY;
+
+void setCoordinateSystem(Window* w, float left, float right, float up, float down) {
+    scaleX = (w->width) / (right - left);
+    scaleY = (w->height) / (up - down);
+
+    offsetX = (-left) * scaleX;
+    offsetY = (up) * scaleY;
+}
+
+void setPixel(Window* w, float x, float y, char symbol) {
+    uint16_t newX = x * scaleX + offsetX;
+    uint16_t newY = -y * scaleY + offsetY;
+
+    w->framebuffer[newY * w->width + newX] = symbol;
 }
 
 void setPixelV(Window* w, Vector2d v, char symbol) {
-    w->framebuffer[v.y * w->width + v.x] = symbol;
+    uint16_t newX = v.x * scaleX + offsetX;
+    uint16_t newY = -v.y * scaleY + offsetY;
+
+    w->framebuffer[newY * w->width + newX] = symbol;
 }
 
 void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol) {
-    int x0 = v1.x;
-    int y0 = v1.y;
+    int x0 = v1.x * scaleX + offsetX;
+    int y0 = -v1.y * scaleY + offsetY;
 
-    int x1 = v2.x;
-    int y1 = v2.y;
+    int x1 = v2.x * scaleX + offsetX;
+    int y1 = -v2.y * scaleY + offsetY;
 
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);
@@ -44,11 +64,11 @@ void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol) {
 }
 
 void setLineL(Window* w, Line l) {
-    int x0 = l.vertices[0].x;
-    int y0 = l.vertices[0].y;
+    int x0 = l.vertices[0].x * scaleX + offsetX;
+    int y0 = -l.vertices[0].y * scaleY + offsetY;
 
-    int x1 = l.vertices[1].x;
-    int y1 = l.vertices[1].y;
+    int x1 = l.vertices[1].x * scaleX + offsetX;
+    int y1 = -l.vertices[1].y * scaleY + offsetY;
 
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);

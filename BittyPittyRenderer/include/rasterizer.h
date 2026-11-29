@@ -3,8 +3,8 @@
 #include "central.h"
 
 typedef struct Vector2d {
-    uint16_t x;
-    uint16_t y;
+    float x;
+    float y;
 } Vector2d;
 
 typedef struct Line2d {
@@ -17,7 +17,9 @@ typedef struct Triangle2d {
     char symbol;
 } Triangle2d;
 
-void setPixel(Window* w, uint16_t x, uint16_t y, char symbol);
+void setCoordinateSystem(Window* w, float left, float right, float up, float down);
+
+void setPixel(Window* w, float x, float y, char symbol);
 void setPixelV(Window* w, Vector2d v, char symbol);
 
 void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol);
