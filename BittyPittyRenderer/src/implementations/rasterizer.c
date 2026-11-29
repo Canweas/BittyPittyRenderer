@@ -15,25 +15,33 @@ void setCoordinateSystem(Window* w, float left, float right, float up, float dow
 }
 
 void setPixel(Window* w, float x, float y, char symbol) {
-    uint16_t newX = x * scaleX + offsetX;
-    uint16_t newY = -y * scaleY + offsetY;
+    uint16_t newX = roundf(x * scaleX + offsetX);
+    uint16_t newY = roundf(-y * scaleY + offsetY);
+
+    if (newX > w->width || newY > w->height || newX < 0 || newY < 0) {
+        return;
+    }
 
     w->framebuffer[newY * w->width + newX] = symbol;
 }
 
 void setPixelV(Window* w, Vector2d v, char symbol) {
-    uint16_t newX = v.x * scaleX + offsetX;
-    uint16_t newY = -v.y * scaleY + offsetY;
+    uint16_t newX = roundf(v.x * scaleX + offsetX);
+    uint16_t newY = roundf(-v.y * scaleY + offsetY);
+
+    if (newX > w->width || newY > w->height || newX < 0 || newY < 0) {
+        return;
+    }
 
     w->framebuffer[newY * w->width + newX] = symbol;
 }
 
 void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol) {
-    int x0 = v1.x * scaleX + offsetX;
-    int y0 = -v1.y * scaleY + offsetY;
+    int x0 = v1.x;
+    int y0 = v1.y;
 
-    int x1 = v2.x * scaleX + offsetX;
-    int y1 = -v2.y * scaleY + offsetY;
+    int x1 = v2.x;
+    int y1 = v2.y;
 
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);
@@ -64,11 +72,11 @@ void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol) {
 }
 
 void setLineL(Window* w, Line l) {
-    int x0 = l.vertices[0].x * scaleX + offsetX;
-    int y0 = -l.vertices[0].y * scaleY + offsetY;
+    int x0 = l.vertices[0].x;
+    int y0 = l.vertices[0].y;
 
-    int x1 = l.vertices[1].x * scaleX + offsetX;
-    int y1 = -l.vertices[1].y * scaleY + offsetY;
+    int x1 = l.vertices[1].x;
+    int y1 = l.vertices[1].y;
 
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);
