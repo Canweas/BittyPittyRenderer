@@ -14,7 +14,7 @@ void setCoordinateSystem(Window* w, float left, float right, float up, float dow
     offsetY = (up) * scaleY;
 }
 
-void setPoint(Window* w, float x, float y, char symbol) {
+void setPoint2d(Window* w, float x, float y, char symbol) {
     uint16_t newX = roundf(x * scaleX + offsetX);
     uint16_t newY = roundf(-y * scaleY + offsetY);
 
@@ -25,7 +25,7 @@ void setPoint(Window* w, float x, float y, char symbol) {
     w->framebuffer[newY * w->width + newX] = symbol;
 }
 
-void setPointV(Window* w, Vector2d v, char symbol) {
+void setPointV2d(Window* w, Vector2d v, char symbol) {
     int newX = roundf(v.x * scaleX + offsetX);
     int newY = roundf(-v.y * scaleY + offsetY);
 
@@ -44,7 +44,7 @@ void setPixel(Window* w, uint16_t x, uint16_t y, char symbol) {
     w->framebuffer[y * w->width + x] = symbol;
 }
 
-void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol) {
+void setLine2d(Window* w, Vector2d v1, Vector2d v2, char symbol) {
     int x0 = roundf(v1.x * scaleX + offsetX);
     int y0 = roundf(-v1.y * scaleY + offsetY);
 
@@ -79,7 +79,7 @@ void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol) {
     }
 }
 
-void setLineL(Window* w, Line l) {
+void setLineL2d(Window* w, Line2d l) {
     int x0 = roundf(l.vertices[0].x * scaleX + offsetX);
     int y0 = roundf(-l.vertices[0].y * scaleY + offsetY);
 
@@ -114,14 +114,14 @@ void setLineL(Window* w, Line l) {
     }
 }
 
-void setTriangle(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol) {
-    setLine(w, v1, v2, symbol);
-    setLine(w, v2, v3, symbol);
-    setLine(w, v3, v1, symbol);
+void setTriangle2d(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol) {
+    setLine2d(w, v1, v2, symbol);
+    setLine2d(w, v2, v3, symbol);
+    setLine2d(w, v3, v1, symbol);
 }
 
-void setTriangleT(Window* w, Triangle2d t) {
-    setLine(w, t.vertices[0], t.vertices[1], t.symbol);
-    setLine(w, t.vertices[1], t.vertices[2], t.symbol);
-    setLine(w, t.vertices[2], t.vertices[0], t.symbol);
+void setTriangleT2d(Window* w, Triangle2d t) {
+    setLine2d(w, t.vertices[0], t.vertices[1], t.symbol);
+    setLine2d(w, t.vertices[1], t.vertices[2], t.symbol);
+    setLine2d(w, t.vertices[2], t.vertices[0], t.symbol);
 }

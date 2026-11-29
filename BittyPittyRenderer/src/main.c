@@ -15,11 +15,18 @@ int main(void) {
 
     clearTerminal();
 
+    Line2d l;
+
+    l.vertices[0] = (Vector2d) {0, 0};
+    l.vertices[1] = (Vector2d) {1, 1};
+
+    l.symbol = '#';
+
     while(1) {
         resetCursorPos();
         resetWindow(w, w->resetSymbol);
 
-        setLine(w, (Vector2d){0, 0}, (Vector2d){1, 1}, '#');
+        setLineL2d(w, l);
 
         drawWindow(w);
         waitNextFrame(30);
