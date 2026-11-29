@@ -4,10 +4,11 @@ Window* createWindow(uint16_t width, uint16_t height, char resetSymbol, int enab
     Window* w = malloc(sizeof(Window));
 
     if (w == NULL) {
+        free(w);
         return NULL;
     }
 
-    uint16_t maxSize = width * height;
+    size_t maxSize = width * height;
 
     w->resetSymbol = resetSymbol;
 
@@ -51,6 +52,11 @@ void drawWindow(Window* w) {
     }
 
     char* string = malloc(sizeof(char) * maxSize);
+
+    if (string == NULL) {
+        free(string);
+        return;
+    }
 
     string[maxSize - 1] = '\0';
 
