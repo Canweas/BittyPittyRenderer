@@ -19,8 +19,10 @@ typedef struct Triangle2d {
 
 void setCoordinateSystem(Window* w, float left, float right, float up, float down);
 
-void setPixel(Window* w, float x, float y, char symbol);
-void setPixelV(Window* w, Vector2d v, char symbol);
+void setPoint(Window* w, float x, float y, char symbol);
+void setPointV(Window* w, Vector2d v, char symbol);
+
+void setPixel(Window* w, uint16_t x, uint16_t y, char symbol);
 
 void setLine(Window* w, Vector2d v1, Vector2d v2, char symbol);
 void setLineL(Window* w, Line l);
