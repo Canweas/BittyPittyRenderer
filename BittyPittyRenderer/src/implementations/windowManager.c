@@ -1,6 +1,6 @@
 #include "../../include/central.h"
 
-Window* createWindow(uint16_t width, uint16_t height, char resetSymbol) {
+Window* createWindow(uint16_t width, uint16_t height, char resetSymbol, int enableSpaces) {
     Window* w = malloc(sizeof(Window));
 
     if (w == NULL) {
@@ -13,6 +13,8 @@ Window* createWindow(uint16_t width, uint16_t height, char resetSymbol) {
 
     w->width = width;
     w->height = height;
+
+    w->enableSpaces = enableSpaces;
 
     w->framebuffer = malloc(sizeof(char) * maxSize);
 
@@ -40,7 +42,14 @@ void resetWindow(Window* w, char resetSymbol) {
 }
 
 void drawWindow(Window* w) {
-    uint16_t maxSize = (w->width * 2 + 1) * w->height;
+    size_t maxSize;
+
+    if (w->enableSpaces == 1) {
+        maxSize = (w->width * 2 + 1) * w->height;
+    } else {
+        maxSize = (w->width + 1) * w->height;
+    }
+
     char* string = malloc(sizeof(char) * maxSize);
 
     string[maxSize - 1] = '\0';
@@ -50,7 +59,10 @@ void drawWindow(Window* w) {
     for (int y = 0; y < w->height; y++) {
         for (int x = 0; x < w->width; x++) {
             string[i++] = w->framebuffer[y * w->width + x];
-            string[i++] = ' ';
+
+            if (w->enableSpaces == 1) {
+                string[i++] = ' ';
+            }
         }
 
         string[i++] = '\n';

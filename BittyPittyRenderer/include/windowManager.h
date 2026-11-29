@@ -8,9 +8,11 @@ typedef struct Window {
 
     char resetSymbol;
     char* framebuffer;
+
+    int enableSpaces;
 } Window;
 
-Window* createWindow(uint16_t width, uint16_t height, char resetSymbol);
+Window* createWindow(uint16_t width, uint16_t height, char resetSymbol, int enableSpaces);
 void destroyWindow(Window* w);
 
 void resetWindow(Window* w, char resetSymbol);

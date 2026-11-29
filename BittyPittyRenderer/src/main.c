@@ -5,7 +5,7 @@
 #define SCREEN_HEIGHT 51 // 55 HEIGHT OF WINDOW XTERM TERMINUS SIZE 8 1366 * 768
 
 int main(void) {
-    Window* w = createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, '.');
+    Window* w = createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, '.', 0);
 
     if (w == NULL) {
         return 1;
