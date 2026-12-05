@@ -17,7 +17,7 @@ typedef struct Triangle2d {
     char symbol;
 } Triangle2d;
 
-void setCoordinateSystem(Window* w, float left, float right, float up, float down);
+void setCoordinateSystem2d(Window* w, float left, float right, float up, float down);
 
 void setPoint2d(Window* w, float x, float y, char symbol);
 void setPointV2d(Window* w, Vector2d v, char symbol);

@@ -1,22 +1,16 @@
 #include "../../include/central.h"
 
-static float scaleX;
-static float scaleY;
+void setCoordinateSystem2d(Window* w, float left, float right, float up, float down) {
+    w->coordinateSystem.scaleX = (w->width - 1.0f) / (right - left);
+    w->coordinateSystem.scaleY = (w->height - 1.0f) / (up - down);
 
-static float offsetX;
-static float offsetY;
-
-void setCoordinateSystem(Window* w, float left, float right, float up, float down) {
-    scaleX = (w->width - 1.0f) / (right - left);
-    scaleY = (w->height - 1.0f) / (up - down);
-
-    offsetX = (-left) * scaleX;
-    offsetY = (up) * scaleY;
+    w->coordinateSystem.offsetX = (-left) * w->coordinateSystem.scaleX;
+    w->coordinateSystem.offsetY = (up) * w->coordinateSystem.scaleY;
 }
 
 void setPoint2d(Window* w, float x, float y, char symbol) {
-    int newX = roundf(x * scaleX + offsetX);
-    int newY = roundf(-y * scaleY + offsetY);
+    int newX = roundf(x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
+    int newY = roundf(-y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
     if (newX >= w->width || newY >= w->height || newX < 0 || newY < 0) {
         return;
@@ -26,8 +20,8 @@ void setPoint2d(Window* w, float x, float y, char symbol) {
 }
 
 void setPointV2d(Window* w, Vector2d v, char symbol) {
-    int newX = roundf(v.x * scaleX + offsetX);
-    int newY = roundf(-v.y * scaleY + offsetY);
+    int newX = roundf(v.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
+    int newY = roundf(-v.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
     if (newX >= w->width || newY >= w->height || newX < 0 || newY < 0) {
         return;
@@ -45,11 +39,11 @@ void setPixel(Window* w, uint16_t x, uint16_t y, char symbol) {
 }
 
 void setLine2d(Window* w, Vector2d v1, Vector2d v2, char symbol) {
-    int x0 = roundf(v1.x * scaleX + offsetX);
-    int y0 = roundf(-v1.y * scaleY + offsetY);
+    int x0 = roundf(v1.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
+    int y0 = roundf(-v1.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
-    int x1 = roundf(v2.x * scaleX + offsetX);
-    int y1 = roundf(-v2.y * scaleY + offsetY);
+    int x1 = roundf(v2.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
+    int y1 = roundf(-v2.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);
