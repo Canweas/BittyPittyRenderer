@@ -1,5 +1,20 @@
 #include "../../include/central.h"
 
+typedef struct Pixel {
+    uint16_t x;
+    uint16_t y;
+} Pixel;
+
+float triangleArea(Pixel a, Pixel b, Pixel c) {
+    float abx = b.x - a.x;
+    float aby = b.y - a.y;
+
+    float acx = c.x - a.x;
+    float acy = c.y - a.y;
+
+    return (float)(abx * acy - aby * acx) * 0.5f;
+}
+
 void setCoordinateSystem2d(Window* w, float left, float right, float up, float down) {
     w->coordinateSystem.scaleX = (w->width - 1.0f) / (right - left);
     w->coordinateSystem.scaleY = (w->height - 1.0f) / (up - down);
@@ -20,14 +35,7 @@ void setPoint2d(Window* w, float x, float y, char symbol) {
 }
 
 void setPointV2d(Window* w, Vector2d v, char symbol) {
-    int newX = roundf(v.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
-    int newY = roundf(-v.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
-
-    if (newX >= w->width || newY >= w->height || newX < 0 || newY < 0) {
-        return;
-    }
-
-    w->framebuffer[newY * w->width + newX] = symbol;
+    setPoint2d(w, v.x, v.y, symbol);
 }
 
 void setPixel(Window* w, uint16_t x, uint16_t y, char symbol) {
@@ -78,9 +86,47 @@ void setLineL2d(Window* w, Line2d l) {
 }
 
 void setTriangle2d(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol) {
-    setLine2d(w, v1, v2, symbol);
-    setLine2d(w, v2, v3, symbol);
-    setLine2d(w, v3, v1, symbol);
+    Pixel p1;
+    Pixel p2;
+    Pixel p3;
+
+    p1.x = roundf(v1.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
+    p1.y = roundf(-v1.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+
+    p2.x = roundf(v2.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
+    p2.y = roundf(-v2.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+
+    p3.x = roundf(v3.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
+    p3.y = roundf(-v3.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+
+    int minX = (int)fminf(fminf(p1.x, p2.x), p3.x);
+    int minY = (int)fminf(fminf(p1.y, p2.y), p3.y);
+
+    int maxX = (int)fmaxf(fmaxf(p1.x, p2.x), p3.x);
+    int maxY = (int)fmaxf(fmaxf(p1.y, p2.y), p3.y);
+
+    Pixel pixel;
+
+    float totalArea = triangleArea(p1, p2, p3);
+
+    float a;
+    float b;
+    float c;
+
+    for (int y = minY; y <= maxY; y++) {
+        for (int x = minX; x <= maxX; x++) { 
+            pixel.x = x;
+            pixel.y = y;
+
+            a = triangleArea(pixel, p2, p3) / totalArea;
+            b = triangleArea(p1, pixel, p3) / totalArea;
+            c = triangleArea(p1, p2, pixel) / totalArea;
+
+            if (!(a < 0 || b < 0 || c < 0)) {
+                setPixel(w, x, y, symbol);
+            }
+        }
+    }
 }
 
 void setTriangleT2d(Window* w, Triangle2d t) {
