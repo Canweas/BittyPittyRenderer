@@ -62,15 +62,15 @@ int main(void) {
     Screen screen = {-1.0f, 1.0f, 1.0f, -1.0f};
 
     Vector3d cube[8] = {
-        {-0.5, -0.5, 0.0},
-        {0.5, -0.5, 0.0},
-        {0.5, 0.5, 0.0},
-        {-0.5, 0.5, 0.0},
-
         {-0.5, -0.5, 0.5},
         {0.5, -0.5, 0.5},
         {0.5, 0.5, 0.5},
         {-0.5, 0.5, 0.5},
+
+        {-0.5, -0.5, -0.5},
+        {0.5, -0.5, -0.5},
+        {0.5, 0.5, -0.5},
+        {-0.5, 0.5, -0.5},
     };
 
     int edges[12][2] = {
@@ -79,7 +79,27 @@ int main(void) {
         {0, 4}, {1, 5}, {2, 6}, {3, 7}
     };
 
-    Window* w = createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, ' ', 0);
+    int triangles[12][3] = {
+        // Front face
+        {0, 1, 2}, {0, 2, 3},
+
+        // Back face
+        {4, 6, 5}, {4, 7, 6},
+
+        // Bottom face
+        {0, 5, 1}, {0, 4, 5},
+
+        // Top face
+        {2, 7, 3}, {2, 6, 7},
+
+        // Left face
+        {0, 3, 7}, {0, 7, 4},
+
+        // Right face
+        {1, 5, 6}, {1, 6, 2}
+    };
+
+    Window* w = createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, '.', 0);
 
     if (w == NULL) {
         return 1;
@@ -91,25 +111,33 @@ int main(void) {
     clearTerminal();
 
     while(1) {
-        j += 0.05f;
+        j += 0.005f;
 
         resetCursorPos();
         resetWindow(w, w->resetSymbol);
+        Vector3d transformed[8];
+
+        for (int i = 0; i < 8; i++) {
+            Vector3d v = rotateX(cube[i], j);
+            v = rotateY(v, j);
+
+            v.z += 2.4f;
+
+            transformed[i] = v;
+        }
 
         for (int i = 0; i < 12; i++) {
-            int a = edges[i][0];
-            int b = edges[i][1];
+            int a = triangles[i][0];
+            int b = triangles[i][1];
+            int c = triangles[i][2];
 
-            Vector3d rotated0 = rotateX(cube[a], j);
-            Vector3d rotated1 = rotateX(cube[b], j);
-
-            rotated0.z += 2.0f;
-            rotated1.z += 2.0f;
-
-            Vector2d p1 = projectTo2d(screen, rotated0);
-            Vector2d p2 = projectTo2d(screen, rotated1);
-
-            setLine2d(w, p1, p2, '#');
+            setTriangle2d(
+                w,
+                projectTo2d(screen, transformed[a]),
+                projectTo2d(screen, transformed[b]),
+                projectTo2d(screen, transformed[c]),
+                '@'
+            );
         }
 
         drawWindow(w);
