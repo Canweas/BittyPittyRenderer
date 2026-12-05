@@ -8,7 +8,6 @@ typedef struct coordinateSystem2d {
 
     float offsetX;
     float offsetY;
-
 } coordinateSystem2d;
 
 typedef struct Window {
@@ -20,7 +19,6 @@ typedef struct Window {
 
     int enableSpaces;
     coordinateSystem2d coordinateSystem;
-
 } Window;
 
 Window* createWindow(uint16_t width, uint16_t height, char resetSymbol, int enableSpaces);
