@@ -1,5 +1,4 @@
 #pragma once
-
 #include "central.h"
 
 typedef struct coordinateSystem2d {
@@ -10,25 +9,24 @@ typedef struct coordinateSystem2d {
     float offsetY;
 } coordinateSystem2d;
 
-typedef struct Window {
-    uint16_t width;
-    uint16_t height;
+typedef struct TextWindow {
+    uint32_t width;
+    uint32_t height;
 
-    char resetSymbol;
-    char* framebuffer;
+    uint32_t resetSymbol;
+    uint32_t* framebuffer;
 
     int enableSpaces;
     coordinateSystem2d coordinateSystem;
-} Window;
+} TextWindow;
 
-Window* createWindow(uint16_t width, uint16_t height, char resetSymbol, int enableSpaces);
-void destroyWindow(Window* w);
+TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymbol, int enableSpaces);
+void destroyTextWindow(TextWindow* w);
 
-void resetWindow(Window* w, char resetSymbol);
-void drawWindow(Window* w);
+void resetTextWindow(TextWindow* w, uint32_t resetSymbol);
+void drawTextWindow(TextWindow* w);
 
 void clearTerminal();
 
 void resetCursorPos();
 void waitNextFrame(uint16_t FPS);
-

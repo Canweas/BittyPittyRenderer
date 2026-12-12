@@ -9,23 +9,23 @@ typedef struct Vector2d {
 
 typedef struct Line2d {
     Vector2d vertices[2];
-    char symbol;
+    uint32_t symbol;
 } Line2d;
 
 typedef struct Triangle2d {
     Vector2d vertices[3];
-    char symbol;
+    uint32_t symbol;
 } Triangle2d;
 
-void setCoordinateSystem2d(Window* w, float left, float right, float up, float down);
+void setCoordinateSystem2d(TextWindow* w, float left, float right, float up, float down);
 
-void setPoint2d(Window* w, float x, float y, char symbol);
-void setPointV2d(Window* w, Vector2d v, char symbol);
+void setPoint2d(TextWindow* w, float x, float y, uint32_t symbol);
+void setPointV2d(TextWindow* w, Vector2d v, uint32_t symbol);
 
-void setPixel(Window* w, uint16_t x, uint16_t y, char symbol);
+void setPixel(TextWindow* w, uint16_t x, uint16_t y, uint32_t symbol);
 
-void setLine2d(Window* w, Vector2d v1, Vector2d v2, char symbol);
-void setLineL2d(Window* w, Line2d l);
+void setLine2d(TextWindow* w, Vector2d v1, Vector2d v2, uint32_t symbol);
+void setLineL2d(TextWindow* w, Line2d l);
 
-void setTriangle2d(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol);
-void setTriangleT2d(Window* w, Triangle2d t);
+void setTriangle2d(TextWindow* w, Vector2d v1, Vector2d v2, Vector2d v3, uint32_t symbol);
+void setTriangleT2d(TextWindow* w, Triangle2d t);

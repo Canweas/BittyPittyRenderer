@@ -7,6 +7,7 @@
 #include <unistd.h>
 #include <math.h>
 #include <stdlib.h>
+#include <wchar.h>
 
 // custom libraries
 #include "stringLib.h"

@@ -1,6 +1,7 @@
 global print
 global getStringLength
 global charToString
+global lengthPrint
 
 section .bss
     stringBuffer resb 2
@@ -24,6 +25,18 @@ getStringLength:
         mov rax, r12
         pop r12
         ret
+
+; string pointer in rdi
+; length in rsi
+lengthPrint:
+    mov rdx, rsi
+    mov rsi, rdi
+    mov rax, 1
+    mov rdi, 1
+
+    syscall
+
+    ret
 
 ; string pointer in rdi
 print:

@@ -15,7 +15,7 @@ float triangleArea(Pixel a, Pixel b, Pixel c) {
     return (float)(abx * acy - aby * acx) * 0.5f;
 }
 
-void setCoordinateSystem2d(Window* w, float left, float right, float up, float down) {
+void setCoordinateSystem2d(TextWindow* w, float left, float right, float up, float down) {
     w->coordinateSystem.scaleX = (w->width - 1.0f) / (right - left);
     w->coordinateSystem.scaleY = (w->height - 1.0f) / (up - down);
 
@@ -23,7 +23,7 @@ void setCoordinateSystem2d(Window* w, float left, float right, float up, float d
     w->coordinateSystem.offsetY = (up) * w->coordinateSystem.scaleY;
 }
 
-void setPoint2d(Window* w, float x, float y, char symbol) {
+void setPoint2d(TextWindow* w, float x, float y, uint32_t symbol) {
     int newX = roundf(x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
     int newY = roundf(-y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
@@ -34,11 +34,11 @@ void setPoint2d(Window* w, float x, float y, char symbol) {
     w->framebuffer[newY * w->width + newX] = symbol;
 }
 
-void setPointV2d(Window* w, Vector2d v, char symbol) {
+void setPointV2d(TextWindow* w, Vector2d v, uint32_t symbol) {
     setPoint2d(w, v.x, v.y, symbol);
 }
 
-void setPixel(Window* w, uint16_t x, uint16_t y, char symbol) {
+void setPixel(TextWindow* w, uint16_t x, uint16_t y, uint32_t symbol) {
     if (x >= w->width || y >= w->height) {
         return;
     }
@@ -46,7 +46,7 @@ void setPixel(Window* w, uint16_t x, uint16_t y, char symbol) {
     w->framebuffer[y * w->width + x] = symbol;
 }
 
-void setLine2d(Window* w, Vector2d v1, Vector2d v2, char symbol) {
+void setLine2d(TextWindow* w, Vector2d v1, Vector2d v2, uint32_t symbol) {
     int x0 = roundf(v1.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
     int y0 = roundf(-v1.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
@@ -81,11 +81,11 @@ void setLine2d(Window* w, Vector2d v1, Vector2d v2, char symbol) {
     }
 }
 
-void setLineL2d(Window* w, Line2d l) {
+void setLineL2d(TextWindow* w, Line2d l) {
     setLine2d(w, l.vertices[0], l.vertices[1], l.symbol);
 }
 
-void setTriangle2d(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol) {
+void setTriangle2d(TextWindow* w, Vector2d v1, Vector2d v2, Vector2d v3, uint32_t symbol) {
     Pixel p1;
     Pixel p2;
     Pixel p3;
@@ -129,6 +129,6 @@ void setTriangle2d(Window* w, Vector2d v1, Vector2d v2, Vector2d v3, char symbol
     }
 }
 
-void setTriangleT2d(Window* w, Triangle2d t) {
+void setTriangleT2d(TextWindow* w, Triangle2d t) {
     setTriangle2d(w, t.vertices[0], t.vertices[1], t.vertices[2], t.symbol);
 }
