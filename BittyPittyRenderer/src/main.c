@@ -32,14 +32,30 @@ int main(void) {
     setCoordinateSystem2d(w, screen.left, screen.right, screen.up, screen.down);
     clearTerminal();
 
+    float inc = 0;
+    
+    float angles[3];
+
+    angles[0] = atan2f(t.vertices[0].x, t.vertices[0].y);
+    angles[1] = atan2f(t.vertices[1].x, t.vertices[1].y);
+    angles[2] = atan2f(t.vertices[2].x, t.vertices[2].y);
+
     while(1) {
         resetCursorPos();
         resetTextWindow(w, w->resetSymbol);
 
+        for (int i = 0; i < 3; i++) {
+            t.vertices[i].x = 0 + cos(inc + angles[i]) * 0.5f;
+            t.vertices[i].y = 0 + sin(inc + angles[i]) * 0.5f;
+        }
+
         setTriangleT2d(w, t);
+        setPoint2d(w, 0.0f, 0.0f, U'█', COLOR_WHITE);
 
         drawTextWindow(w);
         waitNextFrame(60);
+
+        inc += 0.01f;
     }
 
     destroyTextWindow(w);
