@@ -26,7 +26,7 @@ int main(void) {
     t.vertices[2] = (Vector2d){0.0f, 0.5f};
     
     t.symbol = U'█';
-    t.color = COLOR_RED;
+    t.color = COLOR_GREEN;
 
     setCoordinateSystem2d(w, screen.left, screen.right, screen.up, screen.down);
     clearTerminal();
@@ -44,8 +44,8 @@ int main(void) {
         resetTextWindow(w, w->resetSymbol);
 
         for (int i = 0; i < 3; i++) {
-            t.vertices[i].x = 0 + cos(inc + angles[i]) * 0.5f;
-            t.vertices[i].y = 0 + sin(inc + angles[i]) * 0.5f;
+            t.vertices[i].x = 0.0f + cos(inc + angles[i]) * 0.5f;
+            t.vertices[i].y = 0.0f + sin(inc + angles[i]) * 0.5f;
         }
 
         setTriangleT2d(w, t);

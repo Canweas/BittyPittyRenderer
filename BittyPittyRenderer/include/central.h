@@ -1,21 +1,18 @@
 #pragma once
 
 // Dependencies
-#include <stdint.h>
-#include <malloc.h>
 #include <string.h>
 #include <unistd.h>
 #include <math.h>
 #include <stdlib.h>
 #include <wchar.h>
+#include <malloc.h>
+#include <stdint.h>
 
 // custom libraries
 #include "stringLib.h"
 #include "windowManager.h"
 #include "rasterizer.h"
-
-// COLOR simple struct
-#define COLOR uint32_t
 
 // COLOR CODES
 #define COLOR_BLACK   0x110000

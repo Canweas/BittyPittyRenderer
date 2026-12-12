@@ -16,7 +16,7 @@ OBJS = ./objs/stringLib.o
 all: $(TARGET)
 
 clean:
-	rm -f $(TARGET) $(OBJS)
+	rm -f $(TARGET) $(wildcard ./objs/*.o)
 
 run: $(TARGET)
 	./$(TARGET)
@@ -31,4 +31,11 @@ $(TARGET): $(OBJS)
 $(OBJS):
 	$(ASM) $(ASM_FLAGS) $(ASM_SRC) -o $(OBJS)
 
-.PHONY: all clean run
+lib:
+	$(ASM) $(ASM_FLAGS) $(ASM_SRC) -o ./objs/stringLib.o && \
+	$(CC) -c $(C_FLAGS) ./BittyPittyRenderer/src/implementations/rasterizer.c -o ./objs/rasterizer.o && \
+	$(CC) -c $(C_FLAGS) ./BittyPittyRenderer/src/implementations/windowManager.c -o ./objs/windowManager.o
+	
+	ar rcs ./lib/BittyPittyRenderer.a ./objs/rasterizer.o ./objs/windowManager.o ./objs/stringLib.o
+
+.PHONY: all clean run rundel lib
