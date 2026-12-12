@@ -1,5 +1,4 @@
 #include "../include/central.h"
-#include <stdio.h>
 
 #define SCREEN_WIDTH 203 // Change based on your terminal width
 #define SCREEN_HEIGHT 102 // Change based on your terminal height
@@ -27,7 +26,7 @@ int main(void) {
     t.vertices[2] = (Vector2d){0.0f, 0.5f};
     
     t.symbol = U'█';
-    t.color = COLOR_GREEN;
+    t.color = COLOR_RED;
 
     setCoordinateSystem2d(w, screen.left, screen.right, screen.up, screen.down);
     clearTerminal();
