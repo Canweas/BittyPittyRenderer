@@ -15,6 +15,7 @@ typedef struct TextWindow {
 
     uint32_t resetSymbol;
     uint32_t* framebuffer;
+    uint32_t* colorbuffer;
 
     int enableSpaces;
     coordinateSystem2d coordinateSystem;

@@ -1,9 +1,9 @@
 #include "../include/central.h"
+#include <stdio.h>
 
 #define SCREEN_WIDTH 203 // Change based on your terminal width
 #define SCREEN_HEIGHT 102 // Change based on your terminal height
 
-#define RED U'█'
 typedef struct Screen {
     float left;
     float right;
@@ -25,8 +25,9 @@ int main(void) {
     t.vertices[0] = (Vector2d){-0.5f, -0.5f};
     t.vertices[1] = (Vector2d){0.5f, -0.5f};
     t.vertices[2] = (Vector2d){0.0f, 0.5f};
-
-    t.symbol = RED;
+    
+    t.symbol = U'█';
+    t.color = COLOR_GREEN;
 
     setCoordinateSystem2d(w, screen.left, screen.right, screen.up, screen.down);
     clearTerminal();

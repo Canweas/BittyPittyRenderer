@@ -23,7 +23,7 @@ void setCoordinateSystem2d(TextWindow* w, float left, float right, float up, flo
     w->coordinateSystem.offsetY = (up) * w->coordinateSystem.scaleY;
 }
 
-void setPoint2d(TextWindow* w, float x, float y, uint32_t symbol) {
+void setPoint2d(TextWindow* w, float x, float y, uint32_t symbol, uint32_t color) {
     int newX = roundf(x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
     int newY = roundf(-y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
@@ -31,22 +31,23 @@ void setPoint2d(TextWindow* w, float x, float y, uint32_t symbol) {
         return;
     }
 
-    w->framebuffer[newY * w->width + newX] = symbol;
+    setPixel(w, newX, newY, symbol, color);
 }
 
-void setPointV2d(TextWindow* w, Vector2d v, uint32_t symbol) {
-    setPoint2d(w, v.x, v.y, symbol);
+void setPointV2d(TextWindow* w, Vector2d v, uint32_t symbol, uint32_t color) {
+    setPoint2d(w, v.x, v.y, symbol, color);
 }
 
-void setPixel(TextWindow* w, uint16_t x, uint16_t y, uint32_t symbol) {
+void setPixel(TextWindow* w, uint16_t x, uint16_t y, uint32_t symbol, uint32_t color) {
     if (x >= w->width || y >= w->height) {
         return;
     }
 
     w->framebuffer[y * w->width + x] = symbol;
+    w->colorbuffer[y * w->width + x] = color;
 }
 
-void setLine2d(TextWindow* w, Vector2d v1, Vector2d v2, uint32_t symbol) {
+void setLine2d(TextWindow* w, Vector2d v1, Vector2d v2, uint32_t symbol, uint32_t color) {
     int x0 = roundf(v1.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
     int y0 = roundf(-v1.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
 
@@ -62,7 +63,7 @@ void setLine2d(TextWindow* w, Vector2d v1, Vector2d v2, uint32_t symbol) {
     int error = dx - dy;
 
     while (1) {
-        setPixel(w, x0, y0, symbol);
+        setPixel(w, x0, y0, symbol, color);
 
         if (x0 == x1 && y0 == y1)
             break;
@@ -82,10 +83,10 @@ void setLine2d(TextWindow* w, Vector2d v1, Vector2d v2, uint32_t symbol) {
 }
 
 void setLineL2d(TextWindow* w, Line2d l) {
-    setLine2d(w, l.vertices[0], l.vertices[1], l.symbol);
+    setLine2d(w, l.vertices[0], l.vertices[1], l.symbol, l.color);
 }
 
-void setTriangle2d(TextWindow* w, Vector2d v1, Vector2d v2, Vector2d v3, uint32_t symbol) {
+void setTriangle2d(TextWindow* w, Vector2d v1, Vector2d v2, Vector2d v3, uint32_t symbol, uint32_t color) {
     Pixel p1;
     Pixel p2;
     Pixel p3;
@@ -123,12 +124,12 @@ void setTriangle2d(TextWindow* w, Vector2d v1, Vector2d v2, Vector2d v3, uint32_
             c = triangleArea(p1, p2, pixel) / totalArea;
 
             if (!(a < 0 || b < 0 || c < 0)) {
-                setPixel(w, x, y, symbol);
+                setPixel(w, x, y, symbol, color);
             }
         }
     }
 }
 
 void setTriangleT2d(TextWindow* w, Triangle2d t) {
-    setTriangle2d(w, t.vertices[0], t.vertices[1], t.vertices[2], t.symbol);
+    setTriangle2d(w, t.vertices[0], t.vertices[1], t.vertices[2], t.symbol, t.color);
 }

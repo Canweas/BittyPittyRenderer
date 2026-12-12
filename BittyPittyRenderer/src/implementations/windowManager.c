@@ -1,7 +1,19 @@
 #include "../../include/central.h"
 
-#include <stdint.h>
-#include <stddef.h>
+char* getANSICode(uint32_t i) {
+    switch (i) {
+        case COLOR_BLACK:   return "\033[30m";
+        case COLOR_RED:     return "\033[31m";
+        case COLOR_GREEN:   return "\033[32m";
+        case COLOR_YELLOW:  return "\033[33m";
+        case COLOR_BLUE:    return "\033[34m";
+        case COLOR_MAGENTA: return "\033[35m";
+        case COLOR_CYAN:    return "\033[36m";
+        case COLOR_WHITE:   return "\033[37m";
+
+        default: return NULL;
+    }
+}
 
 char* unicodeToUTF8(const uint32_t* input, size_t length, size_t* outputLength) {
     char* output = malloc(length * 4 + 1);
@@ -73,9 +85,21 @@ TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymb
         free(w);
         return NULL;
     }
-    
+
+    w->colorbuffer = malloc(sizeof(uint32_t) * maxSize);
+
+    if (w->colorbuffer == NULL) {
+        free(w);
+        free(w->framebuffer);
+        return NULL;
+    }
+     
     for (size_t i = 0; i < maxSize; i++) {
         w->framebuffer[i] = resetSymbol;
+    }
+
+    for (size_t i = 0; i < maxSize; i++) {
+        w->colorbuffer[i] = COLOR_WHITE;
     }
 
     return w;
@@ -87,6 +111,7 @@ void destroyTextWindow(TextWindow* w) {
     }
 
     free(w->framebuffer);
+    free(w->colorbuffer);
     free(w);
 }
 
@@ -99,17 +124,14 @@ void resetTextWindow(TextWindow* w, uint32_t resetSymbol) {
 }
 
 void drawTextWindow(TextWindow* w) {
-    size_t maxSize;
-
-    if (w->enableSpaces == 1) {
-        maxSize = (w->width * 2 + 1) * w->height;
-    } else {
-        maxSize = (w->width + 1) * w->height;
-    }
+    size_t maxSize = (w->width * (w->enableSpaces ? 2 : 1) + 1) * w->height;
 
     uint32_t* string = malloc(sizeof(uint32_t) * maxSize);
+    uint32_t* colors = malloc(sizeof(uint32_t) * maxSize);
 
-    if (string == NULL) {
+    if (string == NULL || colors == NULL) {
+        free(string);
+        free(colors);
         return;
     }
 
@@ -117,25 +139,66 @@ void drawTextWindow(TextWindow* w) {
 
     for (int y = 0; y < w->height; y++) {
         for (int x = 0; x < w->width; x++) {
-            string[i++] = w->framebuffer[y * w->width + x];
+            size_t index = y * w->width + x;
+
+            string[i] = w->framebuffer[index];
+            colors[i++] = w->colorbuffer[index];
 
             if (w->enableSpaces == 1) {
-                string[i++] = U' ';
+                string[i] = U' ';
+                colors[i++] = w->colorbuffer[index];
             }
         }
 
-        string[i++] = U'\n';
+        string[i] = U'\n';
+        colors[i++] = 0;
     }
 
-    size_t utf8Length;
-    char* utf8 = unicodeToUTF8(string, i, &utf8Length);
+    char* utf8 = malloc(maxSize * 16);
 
-    if(utf8 != NULL) {
-        lengthPrint(utf8, utf8Length);
-        free(utf8);
+    if (utf8 == NULL) {
+        free(string);
+        free(colors);
+        return;
     }
-    
+
+    size_t pos = 0;
+    uint32_t currentColor = 0;
+
+    for (size_t j = 0; j < i; j++) {
+        if (colors[j] != currentColor) {
+            const char* ansi = getANSICode(colors[j]);
+
+            if (ansi != NULL) {
+                size_t len = strlen(ansi);
+                memcpy(utf8 + pos, ansi, len);
+                pos += len;
+            }
+
+            currentColor = colors[j];
+        }
+
+        size_t len;
+        char* character = unicodeToUTF8(&string[j], 1, &len);
+
+        if (character != NULL) {
+            memcpy(utf8 + pos, character, len);
+            pos += len;
+            free(character);
+        }
+    }
+
+    const char* reset = "\033[0m";
+    memcpy(utf8 + pos, reset, strlen(reset));
+    pos += strlen(reset);
+
+    utf8[pos] = '\0';
+
+    lengthPrint(utf8, pos);
+
+    free(utf8);
     free(string);
+    free(colors);
 }
 
 void clearTerminal() {
@@ -153,3 +216,4 @@ void waitNextFrame(uint16_t FPS) {
 
     usleep(1000000 / FPS);
 }
+
