@@ -1,4 +1,4 @@
-#include "../include/central.h"
+#include "../../include/BittyPittyRenderer.h"
 
 #define SCREEN_WIDTH 203 // Change based on your terminal width
 #define SCREEN_HEIGHT 102 // Change based on your terminal height

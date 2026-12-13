@@ -1,4 +1,4 @@
-#include "../../include/central.h"
+#include "../../../include/BittyPittyRenderer.h"
 
 typedef struct Pixel {
     uint16_t x;
