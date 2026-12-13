@@ -63,7 +63,7 @@ char* unicodeToUTF8(const uint32_t* input, size_t length, size_t* outputLength) 
     return output;
 }
 
-TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymbol, int enableSpaces) {
+TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymbol, uint32_t resetColor, int enableSpaces) {
     TextWindow* w = malloc(sizeof(TextWindow));
 
     if (w == NULL) {
@@ -73,11 +73,14 @@ TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymb
     size_t maxSize = width * height;
 
     w->resetSymbol = resetSymbol;
+    w->resetColor = resetColor;
 
     w->width = width;
     w->height = height;
 
     w->enableSpaces = enableSpaces;
+
+    w->CoordinateSystem = (CoordinateSystem2d) {1, 1, 0, 0};
 
     w->framebuffer = malloc(sizeof(uint32_t) * maxSize);
 
@@ -99,7 +102,7 @@ TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymb
     }
 
     for (size_t i = 0; i < maxSize; i++) {
-        w->colorbuffer[i] = COLOR_WHITE;
+        w->colorbuffer[i] = resetColor;
     }
 
     return w;
@@ -115,11 +118,12 @@ void destroyTextWindow(TextWindow* w) {
     free(w);
 }
 
-void resetTextWindow(TextWindow* w, uint32_t resetSymbol) {
+void resetTextWindow(TextWindow* w, uint32_t resetSymbol, uint32_t resetColor) {
     uint32_t maxSize = w->width * w->height;
     
     for (size_t i = 0; i < maxSize; i++) {
         w->framebuffer[i] = resetSymbol;
+        w->colorbuffer[i] = resetColor;
     }
 }
 

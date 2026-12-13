@@ -31,18 +31,20 @@ typedef struct TextWindow {
     uint32_t height;
 
     uint32_t resetSymbol;
+    uint32_t resetColor;
+
     uint32_t* framebuffer;
     uint32_t* colorbuffer;
 
     int enableSpaces;
-    CoordinateSystem2d coordinateSystem;
+    CoordinateSystem2d CoordinateSystem;
 } TextWindow;
 
 // windowManager.c function declarations
-TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymbol, int enableSpaces);
+TextWindow* createTextWindow(uint32_t width, uint32_t height, uint32_t resetSymbol, uint32_t resetColor, int enableSpaces);
 void destroyTextWindow(TextWindow* w);
 
-void resetTextWindow(TextWindow* w, uint32_t resetSymbol);
+void resetTextWindow(TextWindow* w, uint32_t resetSymbol, uint32_t resetColor);
 void drawTextWindow(TextWindow* w);
 
 void clearTerminal();

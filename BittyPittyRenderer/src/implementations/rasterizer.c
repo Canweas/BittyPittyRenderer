@@ -16,16 +16,16 @@ float triangleArea(Pixel a, Pixel b, Pixel c) {
 }
 
 void setCoordinateSystem2d(TextWindow* w, float left, float right, float up, float down) {
-    w->coordinateSystem.scaleX = (w->width - 1.0f) / (right - left);
-    w->coordinateSystem.scaleY = (w->height - 1.0f) / (up - down);
+    w->CoordinateSystem.scaleX = (w->width - 1.0f) / (right - left);
+    w->CoordinateSystem.scaleY = (w->height - 1.0f) / (up - down);
 
-    w->coordinateSystem.offsetX = (-left) * w->coordinateSystem.scaleX;
-    w->coordinateSystem.offsetY = (up) * w->coordinateSystem.scaleY;
+    w->CoordinateSystem.offsetX = (-left) * w->CoordinateSystem.scaleX;
+    w->CoordinateSystem.offsetY = (up) * w->CoordinateSystem.scaleY;
 }
 
 void setPoint2d(TextWindow* w, float x, float y, uint32_t symbol, uint32_t color) {
-    int newX = roundf(x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
-    int newY = roundf(-y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+    int newX = roundf(x * w->CoordinateSystem.scaleX + w->CoordinateSystem.offsetX);
+    int newY = roundf(-y * w->CoordinateSystem.scaleY + w->CoordinateSystem.offsetY);
 
     if (newX >= w->width || newY >= w->height || newX < 0 || newY < 0) {
         return;
@@ -48,11 +48,11 @@ void setPixel(TextWindow* w, uint16_t x, uint16_t y, uint32_t symbol, uint32_t c
 }
 
 void setLine2d(TextWindow* w, Vector2d v1, Vector2d v2, uint32_t symbol, uint32_t color) {
-    int x0 = roundf(v1.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
-    int y0 = roundf(-v1.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+    int x0 = roundf(v1.x * w->CoordinateSystem.scaleX + w->CoordinateSystem.offsetX);
+    int y0 = roundf(-v1.y * w->CoordinateSystem.scaleY + w->CoordinateSystem.offsetY);
 
-    int x1 = roundf(v2.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
-    int y1 = roundf(-v2.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+    int x1 = roundf(v2.x * w->CoordinateSystem.scaleX + w->CoordinateSystem.offsetX);
+    int y1 = roundf(-v2.y * w->CoordinateSystem.scaleY + w->CoordinateSystem.offsetY);
 
     int dx = abs(x1 - x0);
     int dy = abs(y1 - y0);
@@ -91,14 +91,14 @@ void setTriangle2d(TextWindow* w, Vector2d v1, Vector2d v2, Vector2d v3, uint32_
     Pixel p2;
     Pixel p3;
 
-    p1.x = roundf(v1.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
-    p1.y = roundf(-v1.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+    p1.x = roundf(v1.x * w->CoordinateSystem.scaleX + w->CoordinateSystem.offsetX);
+    p1.y = roundf(-v1.y * w->CoordinateSystem.scaleY + w->CoordinateSystem.offsetY);
 
-    p2.x = roundf(v2.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
-    p2.y = roundf(-v2.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+    p2.x = roundf(v2.x * w->CoordinateSystem.scaleX + w->CoordinateSystem.offsetX);
+    p2.y = roundf(-v2.y * w->CoordinateSystem.scaleY + w->CoordinateSystem.offsetY);
 
-    p3.x = roundf(v3.x * w->coordinateSystem.scaleX + w->coordinateSystem.offsetX);
-    p3.y = roundf(-v3.y * w->coordinateSystem.scaleY + w->coordinateSystem.offsetY);
+    p3.x = roundf(v3.x * w->CoordinateSystem.scaleX + w->CoordinateSystem.offsetX);
+    p3.y = roundf(-v3.y * w->CoordinateSystem.scaleY + w->CoordinateSystem.offsetY);
 
     int minX = (int)fminf(fminf(p1.x, p2.x), p3.x);
     int minY = (int)fminf(fminf(p1.y, p2.y), p3.y);
