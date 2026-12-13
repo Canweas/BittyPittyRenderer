@@ -13,7 +13,7 @@ SRC = $(wildcard ./BittyPittyRenderer/src/*.c) $(wildcard ./BittyPittyRenderer/s
 
 OBJS = ./objs/stringLib.o
 
-all: $(TARGET)
+all: lib
 
 clean:
 	rm -f $(TARGET) $(wildcard ./objs/*.o)
